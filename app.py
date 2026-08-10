@@ -65,7 +65,7 @@ APP_DEEPLINK_SCHEME = os.environ.get('APP_DEEPLINK_SCHEME', 'lifelink')
 db = SQLAlchemy(app)
 jwt = JWTManager(app)
 mail = Mail(app)
-socketio = SocketIO(app, cors_allowed_origins="*", async_mode='eventlet')
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode='gevent')
 
 # Session-based login, used by the browser website (separate from the JWT
 # API the React Native app uses). Same User table, two auth mechanisms.
