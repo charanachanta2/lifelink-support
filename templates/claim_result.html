@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLink Support</title>
+  <style>
+    body { font-family: -apple-system, Arial, sans-serif; background: #f4f6f8; display: flex;
+           align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+    .card { background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            width: 320px; }
+    h2 { margin-top: 0; font-size: 20px; }
+    p { color: #555; font-size: 15px; }
+    a.button { display: inline-block; margin-top: 12px; padding: 10px 18px; background: #2563eb;
+               color: #fff; border-radius: 6px; text-decoration: none; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>{{ heading }}</h2>
+    <p>{{ message }}</p>
+    {% if web_link %}
+      <a class="button" href="{{ web_link }}">Open chat</a>
+    {% endif %}
+    {% if deep_link %}
+      <p style="margin-top:14px;"><a href="{{ deep_link }}" style="font-size:13px;color:#2563eb;">Or open in the LifeLink app</a></p>
+    {% endif %}
+  </div>
+</body>
+</html>
