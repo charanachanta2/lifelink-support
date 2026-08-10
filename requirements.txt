@@ -5,6 +5,7 @@ Flask-JWT-Extended
 Flask-Login
 Flask-Mail
 python-dotenv
-eventlet
 Werkzeug
 gunicorn
+gevent
+gevent-websocket
