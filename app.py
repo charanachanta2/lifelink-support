@@ -641,7 +641,12 @@ def health():
     return jsonify({"status": "ok"})
 
 
+# Create tables on import - this runs whether the app is started via
+# `python app.py` (local dev) or via gunicorn on Render/Railway, since
+# gunicorn imports this module directly and never executes __main__.
+with app.app_context():
+    db.create_all()
+
+
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
     socketio.run(app, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=True)
