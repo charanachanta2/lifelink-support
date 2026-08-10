@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLink Support</title>
+  <style>
+    body { font-family: -apple-system, Arial, sans-serif; background: #f4f6f8; margin: 0; }
+    .topbar { background: #fff; padding: 14px 20px; display: flex; justify-content: space-between;
+              align-items: center; border-bottom: 1px solid #eee; }
+    .topbar a { color: #2563eb; text-decoration: none; font-size: 14px; }
+    .wrap { max-width: 420px; margin: 60px auto; text-align: center; padding: 0 16px; }
+    button, .link-btn { background: #2563eb; color: #fff; border: none; padding: 14px 24px;
+             border-radius: 10px; font-size: 15px; cursor: pointer; text-decoration: none;
+             display: inline-block; }
+    .waiting { color: #555; margin-top: 16px; font-size: 14px; }
+    .spinner { width: 24px; height: 24px; border: 3px solid #ddd; border-top-color: #2563eb;
+               border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>LifeLink Support</strong>
+    <a href="{{ url_for('web_logout') }}">Log out</a>
+  </div>
+  <div class="wrap">
+    {% if not ticket %}
+      <h2>Need help?</h2>
+      <form method="POST" action="{{ url_for('web_support_request') }}">
+        <button type="submit">Customer Support</button>
+      </form>
+    {% elif ticket.status == 'pending' %}
+      <div class="spinner"></div>
+      <p class="waiting">We're currently working on assigning a customer care member...</p>
+      <script>
+        // poll until an agent claims the ticket, then move to the chat page
+        setInterval(function () {
+          fetch(window.location.href).then(function () { window.location.reload(); });
+        }, 4000);
+      </script>
+    {% else %}
+      <p>You're connected with <strong>{{ ticket.agent.name }}</strong>.</p>
+      <a class="link-btn" href="{{ url_for('web_ticket_chat', ticket_id=ticket.id) }}">Open chat</a>
+    {% endif %}
+  </div>
+</body>
+</html>

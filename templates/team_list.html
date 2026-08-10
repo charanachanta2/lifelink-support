@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLink — Team</title>
+  <style>
+    body { font-family: -apple-system, Arial, sans-serif; background: #f4f6f8; margin: 0; }
+    .topbar { background: #fff; padding: 14px 20px; display: flex; justify-content: space-between;
+              align-items: center; border-bottom: 1px solid #eee; }
+    .topbar a { color: #2563eb; text-decoration: none; font-size: 14px; }
+    .wrap { max-width: 480px; margin: 24px auto; padding: 0 16px; }
+    h2 { font-size: 18px; }
+    .row { background: #fff; padding: 14px 16px; border-radius: 10px; margin-bottom: 8px;
+           display: flex; justify-content: space-between; align-items: center; text-decoration: none;
+           color: inherit; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .name { font-weight: 600; font-size: 15px; }
+    .email { font-size: 12px; color: #888; }
+    .empty { color: #888; font-size: 14px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>LifeLink Support — Team</strong>
+    <a href="{{ url_for('web_logout') }}">Log out</a>
+  </div>
+  <div class="wrap">
+    <h2>Teammates</h2>
+    {% if agents %}
+      {% for a in agents %}
+        <a class="row" href="{{ url_for('web_team_chat', other_id=a.id) }}">
+          <div>
+            <div class="name">{{ a.name }}</div>
+            <div class="email">{{ a.email }}</div>
+          </div>
+          <span>›</span>
+        </a>
+      {% endfor %}
+    {% else %}
+      <div class="empty">No other agents registered yet.</div>
+    {% endif %}
+  </div>
+</body>
+</html>

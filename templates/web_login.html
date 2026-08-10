@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLink Support — Log in</title>
+  <style>
+    body { font-family: -apple-system, Arial, sans-serif; background: #f4f6f8; display: flex;
+           align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    .card { background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            width: 320px; }
+    h2 { margin-top: 0; font-size: 20px; }
+    input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px;
+            box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #2563eb; color: #fff; border: none;
+             border-radius: 6px; font-size: 15px; cursor: pointer; margin-top: 8px; }
+    .error { color: #dc2626; font-size: 14px; margin-top: 8px; }
+    .hint { color: #888; font-size: 12px; margin-top: 16px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>LifeLink Support</h2>
+    <form method="POST">
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Log in</button>
+    </form>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <div class="hint">
+      No account yet?
+      <a href="{{ url_for('web_register_customer') }}">Register as customer</a>
+      &nbsp;·&nbsp;
+      <a href="{{ url_for('web_register_agent') }}">Register as agent</a>
+    </div>
+  </div>
+</body>
+</html>
